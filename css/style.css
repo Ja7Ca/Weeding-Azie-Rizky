@@ -222,24 +222,9 @@ section, footer { position: relative; }
 .hero__lily           { left: calc(35.7 * var(--s)); top: calc(44.4 * var(--s)); width: calc(165 * var(--s)); height: calc(134 * var(--s)); rotate: -2.38deg; transform-origin: 20% 90%; }
 .hero__right-foliage  { right: 0; top: calc(69 * var(--s)); width: calc(223 * var(--s)); height: calc(283 * var(--s)); transform-origin: 100% 0; }
 
-.hero__bell { overflow: visible; display: flex; align-items: center; justify-content: center; }
-.hero__bell--1 { right: calc(-9.38 * var(--s)); top: calc(48.17 * var(--s)); width: calc(233.6 * var(--s)); height: calc(319.06 * var(--s)); transform-origin: 60% 20%; }
-.hero__bell--2 { right: calc(-16.64 * var(--s)); top: calc(45.52 * var(--s)); width: calc(247.16 * var(--s)); height: calc(328.37 * var(--s)); transform-origin: 55% 45%; }
-.hero__bell-inner {
-  flex: none; position: relative; overflow: hidden;
-  width: calc(223.275 * var(--s)); height: calc(311.743 * var(--s));
-}
-.hero__bell-inner img { position: absolute; left: 0; top: 0; width: 100.2%; height: 235.53%; }
-/* Bunga dipotong dari gambar sumber dengan clip-path yang lebih longgar dari mask Figma,
-   supaya kelopak tidak terpotong (mask asli Figma tidak sejajar dengan gambar hasil ekspor). */
-.hero__bell--1 .hero__bell-inner {
-  rotate: 1.92deg;
-  clip-path: polygon(calc(50 * var(--s)) calc(49 * var(--s)), calc(151 * var(--s)) calc(49 * var(--s)), calc(153 * var(--s)) calc(86 * var(--s)), calc(151 * var(--s)) calc(172 * var(--s)), calc(48 * var(--s)) calc(174 * var(--s)));
-}
-.hero__bell--2 .hero__bell-inner {
-  rotate: 4.52deg;
-  clip-path: polygon(calc(131 * var(--s)) calc(137 * var(--s)), calc(179 * var(--s)) calc(137 * var(--s)), calc(182 * var(--s)) calc(202 * var(--s)), calc(131 * var(--s)) calc(202 * var(--s)));
-}
+/* bunga lonceng kanan atas: mekar + kuncup (ekspor @2x), berayun dari pangkal tangkainya */
+.hero__bell--bloom { left: calc(226 * var(--s)); top: calc(108 * var(--s)); width: calc(106 * var(--s)); height: calc(121.5 * var(--s)); transform-origin: 73% 10%; }
+.hero__bell--bud   { left: calc(301 * var(--s)); top: calc(194.5 * var(--s)); width: calc(51.5 * var(--s)); height: calc(64.5 * var(--s)); transform-origin: 72% 10%; }
 
 .hero__bl-foliage  { left: 0; bottom: 0; width: calc(206.08 * var(--s)); height: calc(280.09 * var(--s)); transform-origin: 0 100%; }
 .hero__poppy       { left: calc(-3.5 * var(--s)); bottom: calc(-12.59 * var(--s)); width: calc(206.08 * var(--s)); height: calc(280.09 * var(--s)); transform-origin: 22% 100%; }

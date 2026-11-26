@@ -34,15 +34,22 @@ Untuk mengetes, buka URL tadi di browser. Kalau muncul `{"ok":true,"message":"Ba
 ## 5. Membuat link pribadi tiap tamu
 1. Muat ulang spreadsheet. Akan muncul menu **Undangan**.
 2. Buka sheet **Tamu** (dibuat otomatis setelah menu dijalankan sekali), lalu isi nama tamu di kolom A mulai baris 2.
-3. Klik **Undangan → Buat link untuk semua tamu**. Kolom B akan terisi link seperti `https://.../?to=Nayu%20%26%20Partner`.
-4. Kirim link itu lewat WhatsApp. Nama tamu otomatis muncul di halaman pembuka dan tercatat di sheet RSVP saat mereka konfirmasi.
+3. Klik **Undangan → Buat link untuk semua tamu**. Kolom lain terisi otomatis:
+   - **B · Link Undangan**: link pribadi, mis. `https://rizkyforazie.com/?to=Nayu%20%26%20Partner`
+   - **C · Pesan**: teks undangan lengkap untuk tamu itu
+   - **D · Kirim WA ↗**: klik → WhatsApp terbuka dengan pesan sudah terisi → pilih kontak tamu → kirim. Tidak perlu nomor HP.
+4. Nama tamu otomatis muncul di halaman pembuka dan tercatat di sheet RSVP saat mereka konfirmasi.
+
+Isi pesan bisa diubah di bagian `PESAN_WA` (paling atas `Code.gs`): `{nama}` = nama tamu, `{link}` = link pribadinya,
+`*teks*` = tebal di WhatsApp. Setelah diubah, simpan lalu jalankan lagi menu **Buat link untuk semua tamu**.
+Menu ini tidak memerlukan deployment versi baru (yang perlu deployment hanya form RSVP & ucapan).
 
 ## Isi sheet
 | Sheet | Kolom |
 |---|---|
 | RSVP | Waktu, Nama, Kehadiran (Hadir/Berhalangan), Jumlah Orang |
 | Ucapan | Waktu, Nama, Ucapan |
-| Tamu | Nama, Link Undangan |
+| Tamu | Nama, Link Undangan, Pesan, Kirim WA |
 
 Kalau seorang tamu mengubah jawaban RSVP, barisnya **diperbarui**, bukan ditambah baris baru.
 

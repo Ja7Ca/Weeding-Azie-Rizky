@@ -4,18 +4,50 @@
  * Sheet yang dipakai (dibuat otomatis bila belum ada):
  *   - "RSVP"   : Waktu | Nama | Kehadiran | Jumlah Orang
  *   - "Ucapan" : Waktu | Nama | Ucapan
- *   - "Tamu"   : Nama | Link Undangan   (untuk membuat link pribadi tiap tamu)
+ *   - "Tamu"   : Nama | Link Undangan | Pesan | Kirim WA   (link pribadi + pesan WhatsApp tiap tamu)
  *
  * Cara pasang: lihat apps-script/README.md
  */
 
 // Alamat website undangan setelah di-hosting (dipakai untuk membuat link tamu)
-const SITE_URL = 'https://azie-rizky.example.com/';
+const SITE_URL = 'https://rizkyforazie.com/';
+
+/**
+ * Pesan WhatsApp untuk tiap tamu. Silakan ubah sesukanya:
+ *   {nama} → nama tamu   {link} → link undangan pribadinya
+ *   *teks* = tebal di WhatsApp, _teks_ = miring
+ * Setelah diubah, jalankan lagi menu "Undangan → Buat link untuk semua tamu".
+ */
+const PESAN_WA = [
+  'Bismillahirrahmanirrahim',
+  "Assalamu'alaikum Warahmatullahi Wabarakatuh 🤍",
+  '',
+  'Halo *{nama}*,',
+  '',
+  'Dengan memohon ridho Allah SWT, kami mengundang Bapak/Ibu/Sdr/i untuk hadir di resepsi pernikahan kami:',
+  '',
+  '*Azie Melasari & Rizky Hari Fernanda*',
+  '🗓️ Minggu, 17 Januari 2027',
+  '🕘 09.00 - 11.00 WIB',
+  '📍 Gedung IPHI Nglorog, Sragen',
+  '',
+  'Waktu, lokasi, hingga konfirmasi kehadiran sudah kami siapkan di undangan berikut',
+  '{link}',
+  '',
+  'Hadirmu adalah hadiah, dan doamu adalah bekal terbaik untuk perjalanan kami selanjutnya. ' +
+    'Sampai jumpa di hari bahagia kami!',
+  '',
+  "Wassalamu'alaikum Warahmatullahi Wabarakatuh",
+  '',
+  'Kami yang berbahagia,',
+  '*Azie & Rizky*',
+  '#RizkyForAzie',
+].join('\n');
 
 const SHEETS = {
   rsvp: { name: 'RSVP', headers: ['Waktu', 'Nama', 'Kehadiran', 'Jumlah Orang'] },
   ucapan: { name: 'Ucapan', headers: ['Waktu', 'Nama', 'Ucapan', 'Sembunyikan'] },
-  tamu: { name: 'Tamu', headers: ['Nama', 'Link Undangan'] },
+  tamu: { name: 'Tamu', headers: ['Nama', 'Link Undangan', 'Pesan', 'Kirim WA'] },
 };
 
 function doPost(e) {
@@ -106,14 +138,36 @@ function onOpen() {
 
 function buatLinkTamu() {
   const sh = sheet(SHEETS.tamu);
+  // sheet "Tamu" lama (2 kolom) → lengkapi judul kolom baru
+  sh.getRange(1, 1, 1, SHEETS.tamu.headers.length).setValues([SHEETS.tamu.headers]).setFontWeight('bold');
   const last = sh.getLastRow();
   if (last < 2) {
     SpreadsheetApp.getUi().alert('Isi nama tamu di kolom A sheet "Tamu" mulai baris 2.');
     return;
   }
-  const names = sh.getRange(2, 1, last - 1, 1).getValues();
-  const links = names.map(([n]) => [n ? SITE_URL + '?to=' + encodeURIComponent(String(n).trim()) : '']);
-  sh.getRange(2, 2, links.length, 1).setValues(links);
+  const names = sh.getRange(2, 1, last - 1, 1).getValues().map(([n]) => String(n || '').trim());
+
+  const rows = names.map((nama) => {
+    if (!nama) return ['', ''];
+    const link = SITE_URL + '?to=' + encodeURIComponent(nama);
+    return [link, buatPesan(nama, link)];
+  });
+  sh.getRange(2, 2, rows.length, 2).setValues(rows);
+  // kolom Pesan dibuat satu baris saja (tidak memanjang), isinya tetap lengkap
+  sh.getRange(2, 3, rows.length, 1).setWrapStrategy(SpreadsheetApp.WrapStrategy.CLIP);
+
+  // "Kirim WA": klik → WhatsApp terbuka dengan pesan terisi, tinggal pilih kontak tamu lalu kirim
+  // (pakai api.whatsapp.com, bukan wa.me: pengalihan wa.me merusak emoji menjadi "�")
+  const wa = rows.map(([link, pesan]) => {
+    const rt = SpreadsheetApp.newRichTextValue();
+    if (!link) return [rt.setText('').build()];
+    return [rt.setText('Kirim WA ↗').setLinkUrl('https://api.whatsapp.com/send?text=' + encodeURIComponent(pesan)).build()];
+  });
+  sh.getRange(2, 4, wa.length, 1).setRichTextValues(wa);
+}
+
+function buatPesan(nama, link) {
+  return PESAN_WA.split('{nama}').join(nama).split('{link}').join(link);
 }
 
 /* ---------- helper ---------- */
