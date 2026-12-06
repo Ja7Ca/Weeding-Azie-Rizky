@@ -411,6 +411,29 @@ section, footer { position: relative; }
 .mempelai__person--1 .mempelai__name { width: calc(108 * var(--s)); }
 .mempelai__person--2 .mempelai__name { width: calc(120 * var(--s)); }
 .mempelai__parents { font-size: calc(13 * var(--s)); line-height: 1.2; color: var(--cream); opacity: .6; }
+/* tombol akun Instagram mempelai */
+/* baris selebar foto oval (left 144, lebar 174) → tombol tepat di tengah bawah foto.
+   Ditengahkan dengan flex, bukan translate, supaya tidak bentrok dengan animasi GSAP. */
+.ig-row { position: absolute; left: calc(144 * var(--s)); width: calc(174 * var(--s)); display: flex; justify-content: center; }
+.ig-row--1 { top: calc(343 * var(--s)); }
+.ig-row--2 { top: calc(739 * var(--s)); }
+.ig-btn {
+  display: inline-flex; align-items: center; gap: calc(6 * var(--s));
+  height: calc(26 * var(--s)); padding: 0 calc(10 * var(--s));
+  border: 1px solid rgba(221, 190, 155, .55); border-radius: 999px;
+  color: var(--cream); text-decoration: none;
+  font-size: calc(12 * var(--s)); letter-spacing: calc(.24 * var(--s)); white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  /* hover pakai properti scale (bukan transform) supaya tidak bentrok dengan animasi muncul GSAP */
+  transition: scale .35s cubic-bezier(.2, .8, .2, 1), background-color .3s;
+}
+.ig-btn i {
+  flex: none; width: calc(13 * var(--s)); height: calc(13 * var(--s)); background: currentColor;
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Crect x='3' y='3' width='18' height='18' rx='5'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Ccircle cx='17.5' cy='6.5' r='1' fill='%23000' stroke='none'/%3E%3C/svg%3E");
+  -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+}
+.ig-btn:hover { scale: 1.05; background: rgba(221, 190, 155, .08); }
+.ig-btn:active { scale: .95; transition-duration: .12s; }
 
 .mempelai__amp {
   position: absolute; left: calc(40 * var(--s)); top: calc(431 * var(--s));
